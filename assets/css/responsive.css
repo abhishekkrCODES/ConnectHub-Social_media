@@ -1,0 +1,135 @@
+/* ============================================================
+   ConnectHub – Responsive Stylesheet
+   Mobile-first adjustments for < 1024px, < 768px, < 480px
+   ============================================================ */
+
+/* ── Tablet (< 1024px): collapse right sidebar ─────────────── */
+@media (max-width: 1024px) {
+  .app-layout {
+    grid-template-columns: var(--sidebar-w) 1fr;
+  }
+  .right-sidebar { display: none; }
+}
+
+/* ── Large Mobile (< 768px): switch to mobile nav ──────────── */
+@media (max-width: 768px) {
+  /* Hide desktop sidebar */
+  .sidebar { display: none; }
+
+  /* Show mobile top bar */
+  .mobile-topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 200;
+    background: white; padding: 12px var(--space-md);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .brand-link-mobile {
+    font-size: 20px; font-weight: 800;
+    background: var(--brand-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-decoration: none;
+  }
+
+  .hamburger {
+    font-size: 24px; cursor: pointer;
+    color: var(--text-secondary);
+    padding: 4px 8px;
+  }
+
+  /* Show bottom nav */
+  .mobile-bottom-nav {
+    display: flex;
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+    background: white; border-top: 1px solid var(--border);
+    box-shadow: 0 -2px 12px rgba(0,0,0,0.08);
+  }
+
+  .mobile-nav-item {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    padding: 10px 4px 8px; font-size: 10px;
+    color: var(--text-secondary); position: relative;
+    text-decoration: none; gap: 2px;
+  }
+  .mobile-nav-item span:first-child { font-size: 22px; }
+  .mobile-nav-item.active { color: var(--brand-primary); }
+
+  .badge-mobile {
+    position: absolute; top: 6px; right: calc(50% - 18px);
+    background: var(--danger); color: white;
+    border-radius: var(--radius-full); padding: 1px 5px;
+    font-size: 10px; font-weight: 700;
+  }
+
+  /* Layout: single column, add bottom padding for bottom nav */
+  .app-layout {
+    grid-template-columns: 1fr;
+    padding: var(--space-md);
+    padding-bottom: 80px;
+    gap: var(--space-md);
+  }
+
+  .right-sidebar { display: none; }
+
+  /* Profile stats wrap nicely */
+  .profile-stats { gap: var(--space-lg); }
+
+  /* Post grid 2 columns on mobile */
+  .posts-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Modal full width */
+  .modal { max-width: 100%; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+
+  /* Toast at bottom center */
+  #toast-container { bottom: 80px; right: 16px; left: 16px; }
+
+  /* Explore grid */
+  .explore-users-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ── Small Mobile (< 480px) ─────────────────────────────────── */
+@media (max-width: 480px) {
+  .auth-card { padding: var(--space-lg) var(--space-md); }
+
+  .profile-name-row { flex-direction: column; gap: var(--space-sm); }
+  .profile-actions  { width: 100%; }
+  .profile-actions .btn-primary,
+  .profile-actions .btn-secondary { width: 100%; justify-content: center; }
+
+  .post-actions { gap: var(--space-sm); }
+  .btn-action   { font-size: 13px; padding: 6px 8px; }
+
+  .create-post-actions { gap: var(--space-sm); }
+
+  .search-form { flex-direction: column; }
+
+  .posts-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .profile-stats { gap: var(--space-md); }
+  .stat-item strong { font-size: 16px; }
+}
+
+/* ── Sidebar drawer overlay (mobile menu) ───────────────────── */
+@media (max-width: 768px) {
+  .sidebar.mobile-open {
+    display: flex !important;
+    position: fixed; inset: 0; z-index: 300;
+    border-radius: 0;
+    box-shadow: var(--shadow-lg);
+    max-width: 280px;
+    animation: slideIn 0.25s ease;
+  }
+
+  .sidebar-backdrop {
+    display: block !important;
+    position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 299;
+  }
+
+  @keyframes slideIn {
+    from { transform: translateX(-100%); }
+    to   { transform: translateX(0); }
+  }
+}

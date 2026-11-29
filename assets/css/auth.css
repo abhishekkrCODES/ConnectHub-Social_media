@@ -1,0 +1,56 @@
+/* ============================================================
+   ConnectHub – Auth Pages Stylesheet (login.php, register.php)
+   ============================================================ */
+
+.auth-body {
+  background: var(--brand-gradient);
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: var(--space-lg);
+}
+
+.auth-wrapper {
+  width: 100%; max-width: 440px;
+}
+
+.auth-card {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl) var(--space-xl);
+  box-shadow: var(--shadow-lg);
+}
+
+.auth-brand {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.auth-logo {
+  width: 60px; height: 60px;
+  background: var(--brand-gradient);
+  color: white; font-weight: 700; font-size: 22px;
+  border-radius: var(--radius-lg);
+  display: inline-flex; align-items: center; justify-content: center;
+  margin: 0 auto var(--space-md);
+  box-shadow: 0 8px 24px rgba(91,76,245,0.3);
+}
+
+.auth-title {
+  font-size: 28px; font-weight: 800;
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 4px;
+}
+
+.auth-subtitle {
+  color: var(--text-secondary); font-size: 15px;
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: var(--space-lg);
+  font-size: 14px;
+  color: var(--text-secondary);
+}

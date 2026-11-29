@@ -1,0 +1,5 @@
+# Block script execution inside uploaded files
+<FilesMatch "\.(php|php5|phtml|phar)$">
+    Require all denied
+</FilesMatch>
+php_flag engine off
